@@ -1,16 +1,29 @@
-import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Home from './pages/Home';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import { AuthProvider } from './context/AuthContext';
 
 function App() {
   return (
-    <div className="app-container">
-      <header>
-        <h1>Job Board Platform</h1>
-        <p>Find your next opportunity or post a job</p>
-      </header>
-      <main>
-        <p>Welcome to the Job Board! Under construction...</p>
-      </main>
-    </div>
+    <AuthProvider>
+      <Router>
+        <div className="app-container">
+          <Navbar />
+          <main>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="/jobs" element={<div style={{padding: '4rem', textAlign: 'center'}}><h2>Job Listings Coming Soon</h2></div>} />
+              <Route path="/employer-dashboard" element={<div style={{padding: '4rem', textAlign: 'center'}}><h2>Employer Dashboard Coming Soon</h2></div>} />
+              <Route path="/candidate-dashboard" element={<div style={{padding: '4rem', textAlign: 'center'}}><h2>Candidate Dashboard Coming Soon</h2></div>} />
+            </Routes>
+          </main>
+        </div>
+      </Router>
+    </AuthProvider>
   );
 }
 
