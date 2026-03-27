@@ -63,3 +63,28 @@ export const getUserProfile = async (req, res) => {
     res.status(404).json({ message: 'User not found' });
   }
 };
+
+export const updateProfile = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id);
+    if (!user) return res.status(404).json({ message: 'User not found' });
+
+    user.name = req.body.name || user.name;
+    user.profileSummary = req.body.profileSummary ?? user.profileSummary;
+    if (user.role === 'employer') {
+      user.companyName = req.body.companyName || user.companyName;
+    }
+
+    const updatedUser = await user.save();
+    res.json({
+      _id: updatedUser._id,
+      name: updatedUser.name,
+      email: updatedUser.email,
+      role: updatedUser.role,
+      profileSummary: updatedUser.profileSummary,
+      companyName: updatedUser.companyName
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
